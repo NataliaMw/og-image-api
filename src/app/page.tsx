@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useCallback } from "react";
+import { useState, useCallback, useEffect } from "react";
 
 const ACCENT_COLORS = [
   { name: "Indigo", value: "#6366f1" },
@@ -31,10 +31,16 @@ export default function Home() {
     return `/api/og?${params.toString()}`;
   }, [title, description, theme, accent]);
 
-  const buildFullUrl = useCallback(() => {
-    if (typeof window === "undefined") return "";
-    return `${window.location.origin}${buildUrl()}`;
-  }, [buildUrl]);
+  const [origin, setOrigin] = useState("");
+
+  useEffect(() => {
+    setOrigin(window.location.origin);
+  }, []);
+
+  const buildFullUrl = useCallback(
+    () => (origin ? `${origin}${buildUrl()}` : ""),
+    [origin, buildUrl]
+  );
 
   const handleCopy = useCallback(() => {
     navigator.clipboard.writeText(buildFullUrl());

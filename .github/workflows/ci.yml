@@ -1,0 +1,26 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm test
+      - run: npm run build
+      - name: Smoke test the image endpoint
+        run: |
+          npx next start -p 4312 &
+          sleep 6
+          curl -sf -o og.png -w "%{http_code} %{content_type}\n" "http://localhost:4312/api/og?title=CI&theme=dark"
+          file og.png | grep -q "PNG image data, 1200 x 630"

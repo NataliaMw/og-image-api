@@ -1,15 +1,13 @@
 import { ImageResponse } from "@vercel/og";
 import { NextRequest } from "next/server";
+import { parseOgParams } from "@/lib/og-params";
 
 export const runtime = "edge";
 
 export async function GET(request: NextRequest) {
   const { searchParams } = request.nextUrl;
 
-  const title = searchParams.get("title") || "Hello World";
-  const description = searchParams.get("description") || "";
-  const theme = searchParams.get("theme") === "dark" ? "dark" : "light";
-  const accent = searchParams.get("accent") || "#6366f1";
+  const { title, description, theme, accent } = parseOgParams(searchParams);
 
   const isDark = theme === "dark";
   const bg = isDark ? "#0f172a" : "#ffffff";
@@ -66,8 +64,8 @@ export async function GET(request: NextRequest) {
             borderRadius: "24px",
             background: cardBg,
             border: `1px solid ${borderColor}`,
-            width: "calc(100% - 80px)",
-            height: "calc(100% - 80px)",
+            width: "1120px",
+            height: "550px",
             boxShadow: isDark
               ? "0 25px 50px -12px rgba(0,0,0,0.5)"
               : "0 25px 50px -12px rgba(0,0,0,0.1)",

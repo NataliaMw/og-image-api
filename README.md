@@ -1,91 +1,69 @@
-# OG Image Generator API
+# og-image-api
 
-A dynamic Open Graph image generator built with Next.js and `@vercel/og`. Generate beautiful, customizable OG images on the fly via a simple API endpoint, and preview them in a built-in playground UI.
+A URL in, a 1200x630 Open Graph image out. Built with Next.js and `@vercel/og`, with a small playground to design the image and copy the link.
 
-## Getting Started
+![The playground, with a live preview](./docs/playground.png)
+
+![Dark theme example](./docs/example-dark.png)
+![Light theme example](./docs/example-light.png)
+
+Both examples above come straight out of `/api/og`.
+
+## Run it
 
 ```bash
 npm install
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) to access the playground.
+Open [http://localhost:3000](http://localhost:3000) for the playground. There is no hosted demo: the endpoint runs on the Edge runtime and needs a server, so GitHub Pages cannot serve it.
 
-## API Usage
+```bash
+npm test
+npm run lint
+npm run build
+```
 
-### Endpoint
+## The endpoint
 
 ```
 GET /api/og
 ```
 
-### Query Parameters
-
-| Parameter     | Type   | Default       | Description                          |
-|---------------|--------|---------------|--------------------------------------|
-| `title`       | string | `Hello World` | The main heading text                |
-| `description` | string | *(empty)*     | Subtitle / description text          |
-| `theme`       | string | `light`       | `light` or `dark`                    |
-| `accent`      | string | `#6366f1`     | Accent color as hex (e.g. `#f43f5e`) |
-
-### Examples
-
-**Basic usage:**
-
-```
-/api/og?title=My%20Blog%20Post
-```
-
-**Dark theme with custom accent:**
+| Parameter     | Type   | Default       | Description                                                        |
+|---------------|--------|---------------|--------------------------------------------------------------------|
+| `title`       | string | `Hello World` | The main heading text                                              |
+| `description` | string | *(empty)*     | Subtitle text                                                      |
+| `theme`       | string | `light`       | `light` or `dark`                                                  |
+| `accent`      | string | `#6366f1`     | Accent color as a 6 digit hex, `#` encoded as `%23` in the query. Anything else falls back to the default. |
 
 ```
 /api/og?title=Launch%20Day&description=We%20are%20live!&theme=dark&accent=%23f43f5e
 ```
 
-**Use in HTML meta tags:**
+In a page:
 
 ```html
 <meta property="og:image" content="https://your-domain.com/api/og?title=Hello&theme=dark&accent=%236366f1" />
 ```
 
-**Use in a Next.js app:**
+In a Next.js app:
 
 ```tsx
 export const metadata = {
   openGraph: {
-    images: [
-      {
-        url: "/api/og?title=My+Page&theme=dark&accent=%2310b981",
-        width: 1200,
-        height: 630,
-      },
-    ],
+    images: [{ url: "/api/og?title=My+Page&theme=dark&accent=%2310b981", width: 1200, height: 630 }],
   },
 };
 ```
 
-## Playground
-
-Visit the root URL (`/`) to access the interactive playground where you can:
-
-- Type a custom title and description
-- Toggle between light and dark themes
-- Pick from preset accent colors or use a custom one
-- See a live preview of the generated image
-- Copy the full URL to use in your projects
-
-## Deployment
-
-Deploy to Vercel with one click:
+## Deploy
 
 [![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/NataliaMw/og-image-api)
 
-## Tech Stack
+## What I would do next
 
-- **Next.js 15** (App Router, Edge Runtime)
-- **@vercel/og** (Satori + Resvg for image generation)
-- **Tailwind CSS 4** (Playground UI)
-- **TypeScript**
+Custom fonts and a logo parameter, so the image looks like your site and not like mine.
 
 ## License
 
